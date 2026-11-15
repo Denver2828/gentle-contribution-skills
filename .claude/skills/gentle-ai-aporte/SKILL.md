@@ -192,8 +192,8 @@ Never record a row as `no` because the change is small, obvious, or already revi
    they do not independently authenticate GitHub observations.
 
    **Post the claim comment before assigning implementation, not before publishing.** The
-   comment is what stops a second implementer -- the maintainer included -- from starting
-   while you verify yours. `issue-comment` is a supported publisher operation, so it goes
+   comment tells everyone following the issue that the work is in progress, so nobody
+   duplicates it while you verify yours. `issue-comment` is a supported publisher operation, so it goes
    out through the controlled path like any other publication.
 
    An empty `gh search issues` result is **forbidden** as evidence of absence. It describes the index, not the repository: `#2213` was open for hours while that search returned zero. Any reading that failed, or that could not be read in full, is `PARTIAL` or `FAILED`, which yields `UNKNOWN` and stops the flow — nothing is inferred from a reading that did not finish. Matches you did not read are not matches you cleared: record `reviewed: true` only for readings you actually went through.

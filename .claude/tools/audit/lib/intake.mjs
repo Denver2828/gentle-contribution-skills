@@ -322,8 +322,8 @@ export function evaluateIntake(record) {
         refusal: REFUSAL.CLAIM_ABSENT,
         evidence,
         remediation: 'Comment on the linked issue that you are implementing it, then re-take this reading. Do this BEFORE '
-          + 'implementation starts, not before publication: the comment is what stops a second implementer -- the maintainer '
-          + 'included -- from starting the same work while you verify yours.',
+          + 'implementation starts, not before publication: the comment tells everyone following the issue that the work is '
+          + 'in progress, so nobody duplicates it while you verify yours.',
       };
     }
     const problem = claimProblem(record, claim.claim);
