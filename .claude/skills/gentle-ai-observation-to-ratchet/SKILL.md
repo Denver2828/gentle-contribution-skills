@@ -4,7 +4,7 @@ description: "Trigger: observation, lesson, Key Learning, promote learning, ratc
 license: Apache-2.0
 metadata:
   author: Denver2828
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 ## Activation Contract
@@ -88,6 +88,10 @@ Before any other step, read `references/portable-lineage.v1.json`,
 ## Output Contract
 
 Return one record per observation with the exact chain `observation → evidence → decision → authority → consumer → proof`.
+
+Name the selected observation in a top-level `source_id` field: the one source
+ID the handoff carried, unchanged. It sits beside `scope_fit_decision`, never
+inside it.
 
 Include the reference-defined selection, memory, control-outcome, and execution
 fields; current revision/reproduction; disposition; authority/consumer paths

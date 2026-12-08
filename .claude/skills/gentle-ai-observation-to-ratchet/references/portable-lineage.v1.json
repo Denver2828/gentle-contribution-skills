@@ -2,11 +2,11 @@
   "schema_id": "gentle-ai.portable-skill-lineage/v1",
   "skill": {
     "id": "gentle-ai-observation-to-ratchet",
-    "version": "1.0.2",
-    "manifest_version": "1.0.2",
-    "content_id": "sha256:c844af32d5c5cc0aac1fdebb05134f078f8b40f3942b4021fd36289c220f38dd",
+    "version": "1.1.0",
+    "manifest_version": "1.1.0",
+    "content_id": "sha256:560e255ddca18a2601dbd25aa0f4932f2be24ead86b5a69028bf35cf2a56c1f3",
     "supersedes": [
-      "sha256:323a5fda8eea5bd3aedcf08a3e83b412ebdc777f1fd076aef9ac9842b0b834f7"
+      "sha256:c844af32d5c5cc0aac1fdebb05134f078f8b40f3942b4021fd36289c220f38dd"
     ]
   },
   "history": [
@@ -105,6 +105,12 @@
       "date": "2026-09-18",
       "what": "Rebound the triage consumer digest after a documentation-only edit drifted from the manifest.",
       "why": "Commit 922c41aa changed a bound consumer without a manifest repair; the eol-pin ratchet blocked the next harness commit."
+    },
+    {
+      "source_id": "engram:900017",
+      "date": "2026-12-08",
+      "what": "Named the selected observation in the output record with a top-level source_id.",
+      "why": "A downstream reader had to deduce the origin of a ratchet; the handoff already carried the ID and the record did not return it."
     }
   ],
   "bindings": [
@@ -112,7 +118,7 @@
       "id": "skill-contract",
       "role": "authority",
       "path": ".claude/skills/gentle-ai-observation-to-ratchet/SKILL.md",
-      "sha256": "sha256:9f72a6eacd4d11e976222d84fc9f23e987b41b60e17c14fcd10fb42bd2cdc93c"
+      "sha256": "sha256:12d08bb08fa0ab9b446bfbcb708a7bcd88d5c34219eb97cfd059bb0f293810a1"
     },
     {
       "id": "selection-contract",
@@ -190,7 +196,8 @@
         "One explicit human-selected Engram observation ID and its full lifecycle state."
       ],
       "output_contract": [
-        "A bounded selection record with privacy, scope, validity, and contradiction handling."
+        "A bounded selection record with privacy, scope, validity, and contradiction handling.",
+        "The output record returns the selected source ID unchanged in a top-level source_id field, outside scope_fit_decision."
       ],
       "completion_contract": [
         "Exactly one observation is selected by a human; no memory sweep or authority mutation occurred."
@@ -198,7 +205,8 @@
       "provenance_source_ids": [
         "engram:900001",
         "engram:900007",
-        "engram:900011"
+        "engram:900011",
+        "engram:900017"
       ],
       "artifact_bindings": []
     },
@@ -369,10 +377,10 @@
   "revision": {
     "kind": "repair",
     "prior_manifest": {
-      "path": ".claude/skills/gentle-ai-observation-to-ratchet/references/portable-lineage.v1.0.1.json",
-      "sha256": "sha256:157825d1a8667cd9b3976000c9b18b29d3ed55eebdd74207c210299e24bb7fd5"
+      "path": ".claude/skills/gentle-ai-observation-to-ratchet/references/portable-lineage.v1.0.2.json",
+      "sha256": "sha256:6ef72925fb4643c991c94628b3bc0043151578da5e9bff5ddd522d131473cc5d"
     },
-    "changed_step_id": "05-bind-consumer",
+    "changed_step_id": "01-select-observation",
     "revalidated_binding_ids": [
       "triage-skill-consumer",
       "triage-handoff-consumer",
